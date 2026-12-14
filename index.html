@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FTU ESP111 — Unit 6: Business Sectors | Flashcards, Gap-Fills & Short-Answer</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    .perspective-1000 { perspective: 1000px; }
+    .preserve-3d { transform-style: preserve-3d; transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen antialiased">
+  <div class="max-w-4xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-red-50 text-red-700 text-xs font-semibold border border-red-200 mb-2">
+            <span>FTU Business Studies · ESP111</span>
+            <span>•</span>
+            <span>Unit 6: Business Sectors</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+            Business Sectors Exam Prep
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            Active-recall flashcards, no-word-bank gap-fills &amp; 4–6 sentence short answers based on Ms. Huyen Le’s Unit 6 slides.
+          </p>
+        </div>
+        <div class="flex items-center gap-3 bg-white px-4 py-2.5 rounded-xl border border-slate-200 shadow-sm self-start sm:self-auto">
+          <div class="text-center">
+            <div id="stat-mastered" class="text-lg font-bold text-emerald-600">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Mastered</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-total" class="text-lg font-bold text-slate-800">0</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Terms</div>
+          </div>
+          <div class="h-7 w-px bg-slate-200"></div>
+          <div class="text-center">
+            <div id="stat-quiz-score" class="text-lg font-bold text-indigo-600">0%</div>
+            <div class="text-[11px] font-medium text-slate-500 uppercase tracking-wider">Gap-Fill</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="mt-5 flex flex-wrap gap-2 border-b border-slate-200 pb-3" role="tablist">
+        <button type="button" data-tab="flashcards" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white">
+          Flashcards
+        </button>
+        <button type="button" data-tab="gapfills" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Gap-Fills (No Word Bank)
+        </button>
+        <button type="button" data-tab="shortanswer" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Short-Answer Questions
+        </button>
+        <button type="button" data-tab="glossary" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">
+          Key Terms List
+        </button>
+      </nav>
+    </header>
+
+    <!-- FLASHCARDS VIEW -->
+    <section id="view-flashcards" class="space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="fc-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Topic</label>
+          <select id="fc-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Topics</option>
+          </select>
+          <button type="button" id="fc-unmastered-toggle" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Unmastered Only: Off
+          </button>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="fc-direction-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors">
+            Front: Definition → Back: Term
+          </button>
+          <button type="button" id="fc-shuffle-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Shuffle
+          </button>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-xs font-medium text-slate-500 px-1">
+        <span id="fc-counter">Card 1 of 1</span>
+        <span>Click card or press <kbd class="px-1.5 py-0.5 bg-slate-200 text-slate-700 rounded">Space</kbd> to flip</span>
+      </div>
+
+      <div class="perspective-1000">
+        <div id="fc-card" tabindex="0" role="button" aria-label="Flip flashcard" class="preserve-3d relative w-full min-h-[280px] sm:min-h-[310px] cursor-pointer focus:outline-none">
+          <div class="backface-hidden absolute inset-0 bg-white rounded-2xl border border-slate-200 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-front-topic" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700 text-xs font-semibold">Topic</span>
+              <span id="fc-front-status" class="px-2.5 py-1 rounded-md text-xs font-semibold"></span>
+            </div>
+            <div class="my-auto py-4 text-center">
+              <div id="fc-front-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Definition / Clue</div>
+              <p id="fc-front-text" class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed"></p>
+            </div>
+            <div class="text-center text-xs text-slate-400">Tap to reveal answer</div>
+          </div>
+
+          <div class="backface-hidden rotate-y-180 absolute inset-0 bg-slate-900 text-white rounded-2xl border border-slate-800 shadow-md p-6 sm:p-8 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2">
+              <span id="fc-back-topic" class="px-2.5 py-1 rounded-md bg-slate-800 text-slate-300 text-xs font-semibold">Topic</span>
+              <span class="text-xs text-slate-400">Answer</span>
+            </div>
+            <div class="my-auto py-3 text-center space-y-3">
+              <div id="fc-back-main" class="text-2xl sm:text-3xl font-bold text-amber-300 tracking-tight"></div>
+              <p id="fc-back-sub" class="text-sm text-slate-300 leading-relaxed max-w-xl mx-auto"></p>
+              <div id="fc-back-example" class="text-xs text-slate-400 italic max-w-xl mx-auto"></div>
+            </div>
+            <div class="text-center text-xs text-slate-400">Vietnamese: <span id="fc-back-vi" class="text-slate-200 font-medium"></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="fc-empty" class="hidden bg-white rounded-2xl border border-slate-200 p-8 text-center">
+        <p class="text-base font-semibold text-slate-800">All cards in this topic are marked Mastered!</p>
+        <p class="text-sm text-slate-500 mt-1">Turn off "Unmastered Only" or switch to another topic to keep practicing.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-prev-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            ← Prev
+          </button>
+          <button type="button" id="fc-next-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+            Next →
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="fc-mark-review" class="px-4 py-2.5 rounded-xl bg-amber-50 border border-amber-300 text-sm font-semibold text-amber-800 hover:bg-amber-100 transition-colors">
+            Need Review
+          </button>
+          <button type="button" id="fc-mark-mastered" class="px-4 py-2.5 rounded-xl bg-emerald-600 text-sm font-semibold text-white hover:bg-emerald-700 transition-colors">
+            Got It ✓
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- GAP-FILLS VIEW -->
+    <section id="view-gapfills" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="gf-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Set</label>
+          <select id="gf-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions (30)</option>
+            <option value="exam15">Exam Simulation (15 Random)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-200">Correct: <span id="gf-correct-count">0</span></span>
+          <span class="text-rose-700 bg-rose-50 px-2.5 py-1 rounded-md border border-rose-200">Wrong: <span id="gf-wrong-count">0</span></span>
+          <button type="button" id="gf-reset-btn" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <div id="gf-card" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500">
+          <span id="gf-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+          <span id="gf-progress">Question 1 of 30</span>
+        </div>
+
+        <p id="gf-sentence" class="text-lg sm:text-xl font-medium text-slate-900 leading-relaxed"></p>
+
+        <div id="gf-hint-box" class="hidden text-sm font-mono bg-amber-50 text-amber-900 border border-amber-200 rounded-lg px-3.5 py-2"></div>
+
+        <form id="gf-form" class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="gf-input"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Type the exact key term (no word bank)..."
+            class="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          />
+          <button type="submit" id="gf-submit-btn" class="px-5 py-3 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Check
+          </button>
+          <button type="button" id="gf-hint-btn" class="px-4 py-3 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+            Hint
+          </button>
+        </form>
+
+        <div id="gf-feedback" class="hidden rounded-xl p-4 text-sm space-y-1"></div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <button type="button" id="gf-prev-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-colors">
+            ← Previous
+          </button>
+          <button type="button" id="gf-next-btn" class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+            Next Question →
+          </button>
+        </div>
+      </div>
+
+      <div id="gf-summary" class="hidden bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 text-center space-y-4">
+        <h2 class="text-xl font-bold text-slate-900">Set Completed!</h2>
+        <p id="gf-summary-text" class="text-sm text-slate-600"></p>
+        <div class="flex flex-wrap justify-center gap-3 pt-2">
+          <button type="button" id="gf-retry-wrong-btn" class="hidden px-4 py-2.5 rounded-xl bg-amber-600 text-white text-sm font-semibold hover:bg-amber-700 transition-colors">
+            Retry Wrong Answers
+          </button>
+          <button type="button" id="gf-restart-btn" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+            Practice Again
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHORT-ANSWER VIEW -->
+    <section id="view-shortanswer" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <label for="sa-topic-filter" class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Filter</label>
+          <select id="sa-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">All Questions (15)</option>
+            <option value="stopcheck">Stop &amp; Check Only (9)</option>
+          </select>
+        </div>
+        <div class="flex items-center gap-3 text-xs font-semibold">
+          <span class="text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">Practiced: <span id="sa-practiced-count">0</span> / <span id="sa-total-count">15</span></span>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+          <div class="flex items-center gap-2">
+            <span id="sa-topic-badge" class="px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">Topic</span>
+            <span id="sa-source-badge" class="px-2.5 py-1 rounded-md bg-red-50 text-red-700 border border-red-200">Stop &amp; Check</span>
+          </div>
+          <span id="sa-progress" class="text-slate-500">Question 1 of 15</span>
+        </div>
+
+        <div>
+          <h2 id="sa-question" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug"></h2>
+          <p class="text-xs text-slate-500 mt-1.5">FTU Exam Target: Write <strong>4–6 clear sentences</strong> using accurate Unit 6 key terms.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-500">
+            <label for="sa-textarea">Your Answer</label>
+            <span id="sa-length-counter">0 sentences • 0 words</span>
+          </div>
+          <textarea
+            id="sa-textarea"
+            rows="6"
+            placeholder="Write your 4–6 sentence answer here before checking feedback and the model answer..."
+            class="w-full rounded-xl border border-slate-300 px-4 py-3 text-sm sm:text-base text-slate-900 leading-relaxed focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          ></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="sa-submit-btn" class="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-semibold hover:bg-slate-800 transition-colors">
+              Check &amp; Get Revision Tips
+            </button>
+            <button type="button" id="sa-clear-btn" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-100 transition-colors">
+              Clear
+            </button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="sa-prev-btn" class="px-3.5 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
+              ← Prev
+            </button>
+            <button type="button" id="sa-next-btn" class="px-3.5 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+              Next →
+            </button>
+          </div>
+        </div>
+
+        <div id="sa-feedback" class="hidden rounded-xl border border-slate-200 bg-slate-50 p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="text-sm font-bold text-slate-900 uppercase tracking-wider">Revision Feedback</h3>
+            <span id="sa-score-badge" class="px-2.5 py-1 rounded-md text-xs font-bold"></span>
+          </div>
+          <p id="sa-length-feedback" class="text-sm text-slate-700"></p>
+          <div class="space-y-1.5">
+            <div class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Key Concepts Coverage</div>
+            <div id="sa-concepts-list" class="flex flex-wrap gap-2"></div>
+          </div>
+          <div id="sa-revision-tip" class="text-sm text-amber-900 bg-amber-50 border border-amber-200 rounded-lg p-3"></div>
+          <div class="pt-1">
+            <button type="button" id="sa-show-model-btn" class="px-4 py-2 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 transition-colors">
+              Show Model Answer (4–6 sentences)
+            </button>
+          </div>
+        </div>
+
+        <div id="sa-model-box" class="hidden rounded-xl border border-emerald-200 bg-emerald-50 p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-emerald-900 uppercase tracking-wider">Suggested Model Answer</h3>
+            <span id="sa-model-meta" class="text-xs font-semibold text-emerald-700"></span>
+          </div>
+          <p id="sa-model-text" class="text-sm sm:text-base text-emerald-950 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GLOSSARY VIEW -->
+    <section id="view-glossary" class="hidden space-y-4">
+      <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3">
+        <input
+          id="gl-search"
+          type="search"
+          placeholder="Search key terms or definitions..."
+          class="flex-1 rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        />
+        <select id="gl-topic-filter" class="text-sm rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="all">All Topics</option>
+        </select>
+      </div>
+      <div id="gl-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </div>
+
+  <script>
+    const TERMS = [
+      // 1. Economic Sectors
+      { id: 'u6-economic-sector', topic: 'Economic Sectors', term: 'economic sector', def: 'A major category classifying all business activity by its stage in the chain of production, from raw-material extraction to knowledge services.', example: 'Economists track each sector’s contribution to GDP and employment.', vi: 'Khu vực / ngành kinh tế' },
+      { id: 'u6-industry', topic: 'Economic Sectors', term: 'industry', def: 'A smaller, more specific group of businesses within an economic sector producing similar goods or services.', example: 'The Tertiary Sector contains banking, hospitality, and transportation industries.', vi: 'Ngành công nghiệp / lĩnh vực cụ thể' },
+      { id: 'u6-chain-of-production', topic: 'Economic Sectors', term: 'chain of production', def: 'The sequence of stages a product passes through from raw material extraction to manufacturing and final sale to consumers.', example: 'Woodcutter (Primary) → Furniture maker (Secondary) → Retailer (Tertiary).', vi: 'Chuỗi sản xuất' },
+      { id: 'u6-value-added', topic: 'Economic Sectors', term: 'value added', def: 'The increase in economic worth created at each stage of the chain of production as raw materials become finished goods and services.', example: 'Raw timber is worth little on its own, but gains value as a finished, retailed chair.', vi: 'Giá trị gia tăng' },
+      { id: 'u6-primary-sector', topic: 'Economic Sectors', term: 'primary sector', def: 'The extraction and production of raw materials directly from natural resources: agriculture, forestry, fishing, mining, and quarrying.', example: 'A coffee plantation in Đắk Lắk harvesting raw coffee cherries.', vi: 'Khu vực kinh tế sơ cấp' },
+      { id: 'u6-secondary-sector', topic: 'Economic Sectors', term: 'secondary sector', def: 'The processing and manufacturing of raw materials into finished goods, plus construction, energy production, and food processing.', example: 'A VinFast car-manufacturing plant or a factory roasting coffee beans.', vi: 'Khu vực kinh tế thứ cấp' },
+      { id: 'u6-tertiary-sector', topic: 'Economic Sectors', term: 'tertiary sector', def: 'The service sector that provides intangible services (retail, finance, transport, hospitality) to businesses and consumers.', example: 'A Vietcombank branch or a Highlands Coffee shop serving customers.', vi: 'Khu vực dịch vụ' },
+      { id: 'u6-quaternary-sector', topic: 'Economic Sectors', term: 'quaternary sector', def: 'A specialised, knowledge-intensive part of services focused on creating, disseminating, and applying information ("knowledge economy").', example: 'FPT Software developing an application, R&D, IT, and university research.', vi: 'Khu vực tri thức / thông tin' },
+      { id: 'u6-quinary-sector', topic: 'Economic Sectors', term: 'quinary sector', def: 'The most senior layer of decision-making in an economy: top executives, government ministers, and judges setting overall strategy.', example: 'The Board of Directors of Vingroup or senior government policymakers.', vi: 'Khu vực ra quyết định cấp cao' },
+
+      // 2. Public vs. Private & Privatisation
+      { id: 'u6-mixed-economy', topic: 'Public vs. Private & Privatisation', term: 'mixed economy', def: 'An economic system combining a profit-driven private sector with a government-owned, service-driven public sector.', example: 'Most real-world economies, including Vietnam and the UK.', vi: 'Nền kinh tế hỗn hợp' },
+      { id: 'u6-public-sector', topic: 'Public vs. Private & Privatisation', term: 'public sector', def: 'Organisations owned and operated by the central, provincial, or local government to provide essential services rather than maximise profit.', example: 'Police, public hospitals, public universities like FTU, and State Bank of Vietnam.', vi: 'Khu vực công (nhà nước)' },
+      { id: 'u6-private-sector', topic: 'Public vs. Private & Privatisation', term: 'private sector', def: 'Businesses owned, controlled, and operated by private individuals or entities, primarily to generate profit for owners/shareholders.', example: 'Vingroup, Apple Inc., startups, and private clinics.', vi: 'Khu vực tư nhân' },
+      { id: 'u6-privatisation', topic: 'Public vs. Private & Privatisation', term: 'privatisation', def: 'The process of transferring an enterprise, service, or asset from public (government) ownership to private ownership (called "equitisation" in Vietnam).', example: 'Vinamilk’s full equitisation (2003–2006) and Vietnam Airlines’ partial equitisation.', vi: 'Tư nhân hoá / cổ phần hoá' },
+      { id: 'u6-outsourcing', topic: 'Public vs. Private & Privatisation', term: 'outsourcing / concession', def: 'A privatisation mechanism where the government keeps ownership of an asset but contracts a private firm to operate it.', example: 'Contracting a private operator to manage a public highway or port.', vi: 'Thuê ngoài / nhượng quyền vận hành' },
+      { id: 'u6-public-corporation', topic: 'Public vs. Private & Privatisation', term: 'public corporation', def: 'A business-like organisation owned and controlled by the state whose primary mission is serving the public interest, not maximising profit.', example: 'Vietnam Television (VTV), Vietnam Post (VNPost), the BBC (UK), and USPS.', vi: 'Doanh nghiệp / tổng công ty nhà nước' },
+      { id: 'u6-soe', topic: 'Public vs. Private & Privatisation', term: 'state-owned enterprise (SOE)', def: 'A business enterprise where the state holds 100% of charter capital or a majority of shares, often in strategic sectors.', example: 'PetroVietnam, EVN, TKV, VNPT, and Viettel.', vi: 'Doanh nghiệp nhà nước' },
+      { id: 'u6-charter-capital', topic: 'Public vs. Private & Privatisation', term: 'charter capital', def: 'The total capital a company officially registers to operate with at establishment or in its charter.', example: 'Enterprises where the state holds 100% of charter capital.', vi: 'Vốn điều lệ' },
+
+      // 3. Legal Structures
+      { id: 'u6-sole-trader', topic: 'Legal Structures', term: 'sole trader', def: 'Also called a sole proprietor (US: sole proprietorship): a business owned and operated by one individual with unlimited liability.', example: 'A phở street-vendor in Hanoi, freelance designer, or small salon.', vi: 'Doanh nghiệp tư nhân (một chủ)' },
+      { id: 'u6-partnership', topic: 'Legal Structures', term: 'partnership', def: 'A business owned and run by two or more individuals under a Partnership Deed, sharing responsibility, resources, profits, and unlimited liability.', example: 'Global law and accountancy firms like Ernst & Young (EY) or medical clinics.', vi: 'Công ty hợp danh' },
+      { id: 'u6-deed-of-partnership', topic: 'Legal Structures', term: 'Deed of Partnership', def: 'A formal agreement setting out partners’ voting rights, profit shares, and authority to sign contracts on the firm’s behalf.', example: 'Strongly advised when forming a partnership to prevent disputes.', vi: 'Điều lệ / hợp đồng hợp danh' },
+      { id: 'u6-llc', topic: 'Legal Structures', term: 'Limited Liability Company (LLC)', def: 'A hybrid legal structure combining the limited liability of a company with the flexibility and simplicity of a sole trader or partnership.', example: 'Vietnam’s Công ty TNHH, the most popular structure for SMEs.', vi: 'Công ty trách nhiệm hữu hạn' },
+      { id: 'u6-ltd', topic: 'Legal Structures', term: 'Private Limited Company (Ltd)', def: 'A company whose shares are NOT publicly traded; ownership is limited to a small group (founder, family, friends, employees) with limited liability.', example: 'Carries "Limited", "Ltd", or "Pte" (Singapore) in its name.', vi: 'Công ty TNHH (không niêm yết)' },
+      { id: 'u6-plc', topic: 'Legal Structures', term: 'Public Limited Company (PLC)', def: 'A privately owned company whose shares are traded on a public stock exchange, enabling large-scale capital raising under strict disclosure rules.', example: 'Apple Inc. (NASDAQ), Toyota (Tokyo), and Vinamilk (HOSE).', vi: 'Công ty cổ phần đại chúng (niêm yết)' },
+      { id: 'u6-cooperative', topic: 'Legal Structures', term: 'cooperative (co-op)', def: 'A business owned and democratically controlled by its members (customers, workers, or suppliers) on a one-member, one-vote basis.', example: 'Saigon Co.op (Co.opmart, Co.opXtra), founded in 1989.', vi: 'Hợp tác xã' },
+      { id: 'u6-shareholder', topic: 'Legal Structures', term: 'shareholder', def: 'An individual or entity that owns shares in a company and enjoys limited liability for its debts.', example: 'Public investors buying Vinamilk shares on the Ho Chi Minh City Stock Exchange.', vi: 'Cổ đông' },
+      { id: 'u6-limited-liability', topic: 'Legal Structures', term: 'limited liability', def: 'Legal protection ensuring owners only risk the capital they invested; personal assets cannot be seized for business debts.', example: 'Applies to shareholders in Ltd, PLC, and LLC structures.', vi: 'Trách nhiệm hữu hạn' },
+      { id: 'u6-unlimited-liability', topic: 'Legal Structures', term: 'unlimited liability', def: 'A legal status where owners’ personal assets (home, savings) can be used to settle business debts.', example: 'Applies to sole traders and general partners.', vi: 'Trách nhiệm vô hạn' },
+      { id: 'u6-separate-legal-entity', topic: 'Legal Structures', term: 'separate legal entity', def: 'The principle that a company, in law, is distinct from its owners and can own assets, sign contracts, and sue or be sued in its own name.', example: 'Ltd and PLC have separate legal identity, whereas sole traders and partnerships do not.', vi: 'Tư cách pháp nhân độc lập' },
+      { id: 'u6-ipo', topic: 'Legal Structures', term: 'Initial Public Offering (IPO)', def: 'The first sale of a company’s shares to the general public, converting a private company (Ltd) into a public company (PLC).', example: 'A growing chain going public via an IPO to fund 100 new stores.', vi: 'Phát hành cổ phiếu lần đầu ra công chúng' },
+      { id: 'u6-flotation', topic: 'Legal Structures', term: 'flotation', def: 'Listing a company’s shares on a stock exchange via a prospectus and public share offer to raise substantial capital.', example: 'Vinamilk’s listing on the Ho Chi Minh City Stock Exchange in 2006.', vi: 'Niêm yết cổ phiếu' },
+      { id: 'u6-continuity', topic: 'Legal Structures', term: 'continuity', def: 'A business’s ability to keep existing legally even if an owner or shareholder dies, retires, or leaves.', example: 'Limited companies have continuity; sole traders and partnerships do not.', vi: 'Tính liên tục (của doanh nghiệp)' },
+
+      // 4. Growth & Collaboration
+      { id: 'u6-franchise', topic: 'Growth & Collaboration', term: 'franchise', def: 'A legal contract letting a local operator use an established firm’s brand name, logo, and proven business methods without changing legal structure.', example: 'McDonald’s, Ben & Jerry’s, and domestic coffee-shop chains.', vi: 'Nhượng quyền thương mại' },
+      { id: 'u6-franchiser', topic: 'Growth & Collaboration', term: 'franchiser', def: 'The brand owner who grants the licence, supplies training and national advertising, and charges initial fees and royalties.', example: 'McDonald’s licensing its brand and operating system to local outlets.', vi: 'Bên nhượng quyền' },
+      { id: 'u6-franchisee', topic: 'Growth & Collaboration', term: 'franchisee', def: 'The local operator who sets up their own legal structure (e.g., sole trader or Ltd) and pays fees to run an outlet under the franchiser’s brand.', example: 'An entrepreneur running a franchised coffee outlet in Hanoi.', vi: 'Bên nhận quyền' },
+      { id: 'u6-royalty', topic: 'Growth & Collaboration', term: 'royalty', def: 'An annual or ongoing share of profit or revenue that a franchisee must pay to the franchiser.', example: 'A key disadvantage of franchising alongside strict layout and supplier rules.', vi: 'Phí bản quyền / phí nhượng quyền định kỳ' },
+      { id: 'u6-joint-venture', topic: 'Growth & Collaboration', term: 'joint venture (JV)', def: 'A temporary, strategic alliance where two or more separate businesses collaborate on a specific project, sharing costs, risks, and expertise.', example: 'Bose & Mercedes-Benz sound system, Sony Ericsson (2001–2012), Starbucks & Nestlé (2018).', vi: 'Liên doanh' },
+
+      // 5. Vietnam Context
+      { id: 'u6-dntn', topic: 'Vietnam Context', term: 'Doanh nghiệp tư nhân (DNTN)', def: 'Vietnam’s sole (private) enterprise owned by 1 individual with unlimited liability under the Law on Enterprises 2020.', example: 'Equivalent to a UK Sole Trader / US Sole Proprietorship.', vi: 'Doanh nghiệp tư nhân' },
+      { id: 'u6-cty-hop-danh', topic: 'Vietnam Context', term: 'Công ty hợp danh', def: 'Vietnam’s partnership structure with 2+ partners where general partners carry unlimited liability.', example: 'Equivalent to a UK/US General Partnership.', vi: 'Công ty hợp danh' },
+      { id: 'u6-cty-tnhh', topic: 'Vietnam Context', term: 'Công ty TNHH', def: 'Vietnam’s Limited Liability Company (1–50 members) whose liability is limited to capital contributed; most common for Vietnamese SMEs.', example: 'Direct parallel to a UK Private Limited Company (Ltd) / US LLC.', vi: 'Công ty trách nhiệm hữu hạn' },
+      { id: 'u6-cty-co-phan', topic: 'Vietnam Context', term: 'Công ty Cổ phần', def: 'Vietnam’s Joint-Stock Company with 3+ shareholders whose liability is limited to shares owned (≈ Ltd if private, PLC if listed).', example: 'Vinamilk and Vietnam Airlines after equitisation.', vi: 'Công ty cổ phần' }
+    ];
+
+    const GAP_FILLS = [
+      // Economic Sectors
+      { topic: 'Economic Sectors', sentence: 'The ________ sector involves the extraction and production of raw materials directly from natural resources, such as agriculture, forestry, fishing, and mining.', answers: ['primary', 'primary sector'] },
+      { topic: 'Economic Sectors', sentence: 'A VinFast car-manufacturing plant belongs to the ________ sector because it processes raw materials into finished goods.', answers: ['secondary', 'secondary sector'] },
+      { topic: 'Economic Sectors', sentence: 'Also called the service sector, the ________ sector provides intangible services such as retail, banking, transportation, and hospitality.', answers: ['tertiary', 'tertiary sector'] },
+      { topic: 'Economic Sectors', sentence: 'Often referred to as the "knowledge economy", the ________ sector covers specialised, knowledge-intensive activities like R&D, IT, and consultancy.', answers: ['quaternary', 'quaternary sector'] },
+      { topic: 'Economic Sectors', sentence: 'CEOs, government ministers, and senior judges who make top-level strategic decisions belong to the ________ sector.', answers: ['quinary', 'quinary sector'] },
+      { topic: 'Economic Sectors', sentence: 'The sequence from woodcutter to furniture maker to retailer illustrates the ________ of production, where value is added at every stage.', answers: ['chain', 'chain of production'] },
+      { topic: 'Economic Sectors', sentence: 'Whereas an economic sector is a broad category like services, a smaller, more specific group such as banking or hospitality is called an ________.', answers: ['industry'] },
+      { topic: 'Economic Sectors', sentence: 'Secondary-sector jobs are typically ________-intensive because they require heavy machinery and factories rather than just labour.', answers: ['capital', 'capital-intensive'] },
+
+      // Public vs. Private & Privatisation
+      { topic: 'Public vs. Private & Privatisation', sentence: 'Most real-world economies are ________ economies, combining a profit-driven private sector with a government-owned public sector.', answers: ['mixed', 'mixed economies', 'mixed economy'] },
+      { topic: 'Public vs. Private & Privatisation', sentence: 'The process of transferring an enterprise, service, or asset from public ownership to private ownership is called ________ (known as "equitisation" in Vietnam).', answers: ['privatisation', 'privatization', 'equitisation', 'equitization'] },
+      { topic: 'Public vs. Private & Privatisation', sentence: 'A ________ corporation (such as VTV, VNPost, or the BBC) is owned by the state to provide an essential public service, not to maximise profit.', answers: ['public', 'public corporation'] },
+      { topic: 'Public vs. Private & Privatisation', sentence: 'PetroVietnam, EVN, and Viettel are major Vietnamese ________-owned enterprises (SOEs) operating in strategic industries.', answers: ['state', 'state-owned'] },
+      { topic: 'Public vs. Private & Privatisation', sentence: 'Under an outsourcing or ________ arrangement, the government retains ownership of an asset but contracts a private firm to operate it.', answers: ['concession'] },
+      { topic: 'Public vs. Private & Privatisation', sentence: 'In Vietnam’s state economic sector, the government may hold 100% of a company’s ________ capital or a majority of its shares.', answers: ['charter', 'charter capital'] },
+
+      // Legal Structures
+      { topic: 'Legal Structures', sentence: 'A ________ trader (or sole proprietor) is owned and operated by a single individual and carries unlimited liability.', answers: ['sole', 'sole trader'] },
+      { topic: 'Legal Structures', sentence: 'When a sole trader fails, personal assets such as a home or savings can be seized to pay business debts due to ________ liability.', answers: ['unlimited', 'unlimited liability'] },
+      { topic: 'Legal Structures', sentence: 'A ________ is owned and run by two or more individuals—common in law and accountancy firms like EY—who share profits and responsibility.', answers: ['partnership'] },
+      { topic: 'Legal Structures', sentence: 'Although not always legally required, a formal ________ of Partnership is strongly advised to set out voting rights and profit shares.', answers: ['deed', 'deed of partnership'] },
+      { topic: 'Legal Structures', sentence: 'A Limited Liability Company (________) is a hybrid structure combining limited liability with the flexibility and simplicity of a sole trader or partnership.', answers: ['llc'] },
+      { topic: 'Legal Structures', sentence: 'A ________ Limited Company (Ltd) cannot sell shares to the general public; ownership is restricted to founders, family, friends, or employees.', answers: ['private', 'private limited company'] },
+      { topic: 'Legal Structures', sentence: 'A ________ Limited Company (PLC) trades its shares on a public stock exchange and can raise vast capital despite belonging to the private sector.', answers: ['public', 'public limited company'] },
+      { topic: 'Legal Structures', sentence: 'When an Ltd goes public by selling shares to the public for the first time, this process is called an Initial Public Offering (________).', answers: ['ipo'] },
+      { topic: 'Legal Structures', sentence: 'Listing a company’s shares on a stock exchange via a prospectus and public share offer is known as a ________.', answers: ['flotation'] },
+      { topic: 'Legal Structures', sentence: 'Because a limited company is a ________ legal entity, it exists independently of its owners and enjoys continuity if a shareholder dies.', answers: ['separate', 'separate legal entity'] },
+      { topic: 'Legal Structures', sentence: 'A ________ (such as Saigon Co.op) is owned and democratically controlled by its members on a one-member, one-vote basis.', answers: ['cooperative', 'co-op', 'co-operative'] },
+
+      // Growth & Collaboration
+      { topic: 'Growth & Collaboration', sentence: 'A ________ is not a separate legal structure, but a legal contract allowing a local operator to use an established firm’s brand name, logo, and business system.', answers: ['franchise'] },
+      { topic: 'Growth & Collaboration', sentence: 'In a franchise agreement, the brand owner is the ________, while the local operator running the individual outlet is the franchisee.', answers: ['franchiser', 'franchisor'] },
+      { topic: 'Growth & Collaboration', sentence: 'A major disadvantage of franchising is that the franchisee must pay an ongoing share of revenue or profit—called a ________—every year.', answers: ['royalty'] },
+      { topic: 'Growth & Collaboration', sentence: 'When two or more separate companies join forces for a specific project—like Sony Ericsson or Bose and Mercedes-Benz—they form a ________ venture.', answers: ['joint', 'joint venture'] },
+
+      // Vietnam Context
+      { topic: 'Vietnam Context', sentence: 'Under Vietnam’s Law on Enterprises 2020, most small and medium private businesses register as a ________ (Limited Liability Company) or a Joint-Stock Company.', answers: ['công ty tnhh', 'cong ty tnhh', 'llc'] }
+    ];
+
+    const SHORT_ANSWERS = [
+      {
+        id: 'u6-sa-1',
+        topic: 'Economic Sectors',
+        source: 'Stop & Check Q1',
+        isStopCheck: true,
+        question: 'Trace the journey of one cup of coffee sold at a Highlands Coffee shop through the Primary, Secondary and Tertiary sectors. Give one business activity for each.',
+        concepts: [
+          { label: 'Primary (harvesting raw coffee)', keywords: ['primary', 'harvest', 'plantation', 'cherries', 'raw', 'đắk lắk', 'central highlands'] },
+          { label: 'Secondary (roasting/grinding/packaging)', keywords: ['secondary', 'roast', 'grind', 'packag', 'factory', 'process'] },
+          { label: 'Tertiary (brewing/serving in shop)', keywords: ['tertiary', 'highlands', 'barista', 'brew', 'serv', 'retail', 'shop'] },
+          { label: 'Value added across chain', keywords: ['value', 'chain', 'stage'] }
+        ],
+        model: 'A single cup of coffee at Highlands Coffee moves through all three classic stages in the chain of production. First, in the primary sector, a coffee plantation in the Central Highlands (such as Đắk Lắk) harvests raw coffee cherries directly from nature. Second, in the secondary sector, a processing factory roasts, grinds, and packages the coffee beans into a finished product. Third, in the tertiary sector, the Highlands Coffee shop itself delivers the intangible service when a barista brews and serves the drink to the customer. At each stage along this chain, economic value is added to the original raw material.'
+      },
+      {
+        id: 'u6-sa-2',
+        topic: 'Economic Sectors',
+        source: 'Stop & Check Q2',
+        isStopCheck: true,
+        question: 'Differentiate the quaternary sector and the tertiary sector.',
+        concepts: [
+          { label: 'Tertiary: direct service delivery', keywords: ['tertiary', 'direct service', 'retail', 'hospitality', 'transport', 'broader'] },
+          { label: 'Quaternary: knowledge-intensive / info', keywords: ['quaternary', 'knowledge', 'information', 'intellectual', 'knowledge economy'] },
+          { label: 'Innovation / R&D & skill level', keywords: ['r&d', 'innovation', 'specialised', 'specialized', 'high-level', 'intangible'] },
+          { label: 'Examples of each', keywords: ['software', 'research', 'banking', 'hotel', 'fpt', 'consult'] }
+        ],
+        model: 'Although both sectors deliver services rather than physical goods, the quaternary sector is a specialised, knowledge-intensive branch of the broader service economy. The tertiary sector focuses on direct service delivery—such as retail, hospitality, healthcare, and transportation—which often produces a tangible result like a served meal or delivered parcel and spans low to high skill levels. By contrast, the quaternary sector centres on creating, disseminating, and applying information and intellectual capital. It relies on high-level specialised skills and places a strong emphasis on R&D and innovation, as seen in software development, scientific research, and expert consultancy.'
+      },
+      {
+        id: 'u6-sa-3',
+        topic: 'Economic Sectors',
+        source: 'Stop & Check Q3',
+        isStopCheck: true,
+        question: 'A university lecturer spends the morning teaching a Business English class and the afternoon writing a research paper on ESP pedagogy. Which sector does each activity belong to, and why?',
+        concepts: [
+          { label: 'Morning teaching = Tertiary', keywords: ['teaching', 'morning', 'tertiary'] },
+          { label: 'Direct educational service', keywords: ['deliver', 'service', 'student'] },
+          { label: 'Afternoon research = Quaternary', keywords: ['research', 'afternoon', 'quaternary'] },
+          { label: 'Creating new knowledge / same person multiple sectors', keywords: ['new knowledge', 'create', 'same person', 'more than one', 'institution'] }
+        ],
+        model: 'In the morning, teaching a Business English class belongs to the tertiary sector because the lecturer is directly delivering an educational service to students. In the afternoon, writing a research paper on ESP pedagogy belongs to the quaternary sector because she is creating and disseminating new specialised knowledge rather than delivering a routine service. This example highlights an important takeaway: the same individual—and even the same institution, such as a university—can operate across more than one economic sector depending on the specific activity being performed.'
+      },
+      {
+        id: 'u6-sa-4',
+        topic: 'Public vs. Private & Privatisation',
+        source: 'Stop & Check Q4',
+        isStopCheck: true,
+        question: 'A private hospital and a public hospital both treat patients. What is the most useful way to tell which sector each belongs to, and why might the distinction matter to a patient?',
+        concepts: [
+          { label: 'Test: ownership & funding (not service)', keywords: ['own', 'fund', 'tax', 'budget', 'shareholder', 'fee'] },
+          { label: 'Public = state-owned, public health goal', keywords: ['public hospital', 'state', 'government', 'public health', 'not profit'] },
+          { label: 'Private = private owners, profit goal', keywords: ['private hospital', 'profit', 'investment'] },
+          { label: 'Impact on patient (cost, waiting time, choice)', keywords: ['cost', 'wait', 'waiting', 'choice', 'patient'] }
+        ],
+        model: 'Both hospitals operate in the tertiary sector because they provide healthcare services, so the most useful way to distinguish their ownership sector is to look at who owns and funds them. A public hospital is owned by the state and funded mainly by taxes and government budgets, with the primary goal of protecting public health rather than making a profit. In contrast, a private hospital is owned by private shareholders or investors, funded by patient fees and private capital, and aims to generate profit. For a patient, this distinction matters because it directly affects treatment costs, waiting times, and the level of choice over doctors or care.'
+      },
+      {
+        id: 'u6-sa-5',
+        topic: 'Public vs. Private & Privatisation',
+        source: 'Stop & Check Q5',
+        isStopCheck: true,
+        question: 'PetroVietnam (a state-owned enterprise) decides to build a new oil refinery. Vingroup (a private company) decides to build a new luxury resort. What is the key difference in the motive behind these two decisions?',
+        concepts: [
+          { label: 'PetroVietnam: strategic & societal motive', keywords: ['petrovietnam', 'strategic', 'societal', 'energy supply', 'jobs', 'state budget', 'national'] },
+          { label: 'Vingroup: commercial & profit motive', keywords: ['vingroup', 'commercial', 'profit', 'shareholder', 'high-end', 'tourism'] },
+          { label: 'Ownership shapes WHY a business invests', keywords: ['ownership', 'why', 'motive', 'invest', 'similar'] }
+        ],
+        model: 'The key difference lies in how each organisation’s ownership sector shapes its investment motive. PetroVietnam, as a state-owned enterprise in the public sector, builds an oil refinery for strategic and societal reasons: securing national energy supply, creating employment, and contributing to the state budget. Conversely, Vingroup, as a privately owned company, builds a luxury resort for commercial reasons: serving the high-end tourism market to maximise profit and wealth for its shareholders. Even though both organisations apply similar management and project-execution skills, ownership determines why they invest.'
+      },
+      {
+        id: 'u6-sa-6',
+        topic: 'Public vs. Private & Privatisation',
+        source: 'Stop & Check Q6',
+        isStopCheck: true,
+        question: 'Explain the difference between a Public Corporation and a Public Limited Company (PLC). Why do they belong to two different sectors of the economy despite both having "Public" in their name?',
+        concepts: [
+          { label: 'Public Corporation = state-owned, Public Sector', keywords: ['public corporation', 'government', 'state', 'public sector', 'public interest'] },
+          { label: 'PLC = privately owned, Private Sector', keywords: ['plc', 'public limited', 'private shareholder', 'private sector', 'profit'] },
+          { label: 'Two meanings of "Public" (serves public vs. shares sold to public)', keywords: ['serves the public', 'shares', 'stock exchange', 'to the public', 'two different meanings'] }
+        ],
+        model: 'A Public Corporation and a Public Limited Company (PLC) belong to opposite ownership sectors because the word "public" carries two completely different meanings. A Public Corporation (such as VTV or the BBC) is owned and controlled by the government, belongs to the public sector, and exists to serve the public interest rather than maximise profit. A PLC (such as Apple Inc. or Vinamilk) is owned by private shareholders, belongs to the private sector, and operates to generate profit. In short, a Public Corporation is "public" because it serves the public, whereas a PLC is "public" because it sells its shares to the public on a stock exchange.'
+      },
+      {
+        id: 'u6-sa-7',
+        topic: 'Legal Structures',
+        source: 'Stop & Check Q7',
+        isStopCheck: true,
+        question: 'A sole trader who takes on a partner gains more capital and skills. What two fundamental things do they give up in return? Explain the trade-off.',
+        concepts: [
+          { label: 'Gives up exclusive right to all profits', keywords: ['profit', 'share', 'exclusive'] },
+          { label: 'Gives up complete independent control', keywords: ['control', 'decision', 'independent', 'answerable'] },
+          { label: 'Bound by partner’s decisions', keywords: ['bound', 'partner', 'trade-off', 'grow faster'] }
+        ],
+        model: 'When a sole trader takes on a partner, they gain extra capital, shared losses, and complementary management skills, but they must give up two fundamental advantages. First, they lose the exclusive right to keep 100% of the business’s profits, which must now be shared according to the Partnership Deed. Second, they give up complete, independent decision-making power and are legally bound by decisions that any partner makes. The core trade-off is therefore faster potential growth and reduced workload in exchange for sharing both financial reward and control.'
+      },
+      {
+        id: 'u6-sa-8',
+        topic: 'Legal Structures',
+        source: 'Stop & Check Q8',
+        isStopCheck: true,
+        question: 'A successful coffee-shop owner wants to expand from one shop into a national chain of 100 stores. Why is her current Sole Trader structure inadequate, and which structure should she convert to?',
+        concepts: [
+          { label: 'Sole Trader fails: unlimited liability (personal risk)', keywords: ['unlimited liability', 'personal', 'risk', 'assets'] },
+          { label: 'Sole Trader fails: difficulty raising capital', keywords: ['capital', 'savings', 'expand', 'fund'] },
+          { label: 'Convert to PLC', keywords: ['plc', 'public limited company'] },
+          { label: 'Limited liability + IPO capital raising', keywords: ['limited liability', 'ipo', 'initial public offering', 'stock exchange', 'shares'] }
+        ],
+        model: 'The Sole Trader structure is inadequate for a 100-store national expansion for two critical reasons. First, unlimited liability exposes the owner’s personal assets (such as her home and savings) to unacceptable financial risk at that scale. Second, a sole trader cannot easily raise the huge capital required from personal savings or small loans alone. She should convert to a Public Limited Company (PLC), which provides limited liability and separate legal identity while allowing her to raise substantial expansion capital from investors through an Initial Public Offering (IPO).'
+      },
+      {
+        id: 'u6-sa-9',
+        topic: 'Legal Structures',
+        source: 'Stop & Check Q9',
+        isStopCheck: true,
+        question: 'A Ltd and a PLC both have limited liability and a separate legal identity. Given a PLC’s power to raise huge sums from the stock market, why might a very successful company choose to STAY a Ltd?',
+        concepts: [
+          { label: 'Keep majority control', keywords: ['control', 'original owner', 'majority'] },
+          { label: 'Keep financial privacy / secrecy', keywords: ['privacy', 'secrecy', 'disclose', 'accounts', 'reports'] },
+          { label: 'Avoid short-term investor pressure', keywords: ['short-term', 'pressure', 'investor'] },
+          { label: 'Avoid risk of hostile takeover', keywords: ['hostile takeover', 'takeover'] }
+        ],
+        model: 'Even though a PLC can raise vast amounts of capital on a stock exchange, a successful company may choose to remain a Private Limited Company (Ltd) to protect control and privacy. Going public forces the original owners to dilute ownership and potentially lose majority control to outside shareholders. A PLC is also legally required to publish detailed financial accounts, sacrificing business secrecy, and faces constant pressure from investors for short-term profits as well as the risk of a hostile takeover. For founders who prioritise long-term vision and independence over rapid capital raising, staying an Ltd is the smarter strategic choice.'
+      },
+      {
+        id: 'u6-sa-10',
+        topic: 'Economic Sectors',
+        source: 'Slide Analysis',
+        isStopCheck: false,
+        question: 'Explain how an economy’s sector structure typically shifts as a country develops, comparing the United States and Vietnam using data from Unit 6.',
+        concepts: [
+          { label: 'General rule: primary falls, tertiary/quaternary rise', keywords: ['develop', 'primary', 'shrink', 'fall', 'tertiary', 'quaternary', 'grow'] },
+          { label: 'US data (2% primary, 19% secondary, 79% tertiary+)', keywords: ['79%', '2%', '19%', 'united states', 'u.s.', 'workforce'] },
+          { label: 'Vietnam data (12% primary, 38% secondary, 42% tertiary+ GDP)', keywords: ['42%', '38%', '12%', '45%', 'vietnam', 'gdp'] }
+        ],
+        model: 'As a country develops economically, the share of workers and output in the primary sector steadily falls while secondary manufacturing initially expands and then tertiary and quaternary services dominate. In the United States, a mature developed economy, only about 2% of the workforce remains in agriculture and 19% in industry, whereas roughly 79% work in services (with around 4% in quaternary roles). By contrast, Vietnam is a fast-industrialising developing economy where the primary sector still accounts for 12% of GDP, the secondary sector contributes 38% (and around 45% of 2024 GDP growth), and services account for 42% and continue to grow. This comparison illustrates how industrialisation moves labour from farms to factories and ultimately toward knowledge and service industries.'
+      },
+      {
+        id: 'u6-sa-11',
+        topic: 'Public vs. Private & Privatisation',
+        source: 'Slide Analysis',
+        isStopCheck: false,
+        question: 'What is privatisation ("equitisation" in Vietnam), and what are its main mechanisms and strategic goals? Illustrate with Vinamilk and Vietnam Airlines.',
+        concepts: [
+          { label: 'Definition: public to private transfer', keywords: ['transfer', 'public', 'private', 'equitisation', 'cổ phần hoá'] },
+          { label: 'Mechanisms: full sale, partial sale, outsourcing', keywords: ['full sale', 'partial sale', 'outsourcing', 'concession', 'ipo'] },
+          { label: 'Goals: efficiency, revenue, cut subsidies', keywords: ['efficiency', 'competition', 'revenue', 'subsid', 'debt'] },
+          { label: 'Vinamilk (full) vs. Vietnam Airlines (partial / SCIC)', keywords: ['vinamilk', 'vietnam airlines', 'scic', 'upcom', 'hose'] }
+        ],
+        model: 'Privatisation—known as "equitisation" (cổ phần hoá) in Vietnam—is the transfer of an enterprise, service, or asset from government ownership to the private sector. Governments carry this out through full share-issue sales (IPOs), partial sales, or outsourcing/concessions where the state retains ownership but contracts private operators. Its strategic goals are to introduce competition and efficiency, raise government revenue, and reduce the financial burden of subsidising loss-making state industries. In Vietnam, Vinamilk underwent full equitisation starting in 2003 and listed on HOSE in 2006 to become a globally competitive PLC, whereas Vietnam Airlines pursued a partial equitisation on UPCoM in 2017 while the state kept a majority stake through SCIC.'
+      },
+      {
+        id: 'u6-sa-12',
+        topic: 'Public vs. Private & Privatisation',
+        source: 'Slide Analysis',
+        isStopCheck: false,
+        question: 'Discuss the main advantages and disadvantages of Public Corporations (SOEs), and explain why governments keep strategic industries under state control.',
+        concepts: [
+          { label: 'Advantages: service-driven, stable funding, access/equity', keywords: ['service-driven', 'stable funding', 'long-term', 'access', 'equity', 'essential'] },
+          { label: 'Disadvantages: inefficiency, political interference, slow innovation', keywords: ['inefficien', 'political', 'interfer', 'slow', 'innovat', 'monopol'] },
+          { label: 'Strategic industries & Vietnam SOEs', keywords: ['national security', 'strategic', 'petrovietnam', 'evn', 'viettel', 'vtv'] }
+        ],
+        model: 'Public Corporations offer major social advantages because they are service-driven rather than profit-driven, ensuring universal access to essential services such as water, electricity, and remote postal delivery even at a loss. They also benefit from stable government financing for large, long-term infrastructure projects that private investors might consider too risky. However, without competitive pressure, they face risks of inefficiency, slower technological innovation, and political interference in business decisions. Despite these drawbacks, governments in Vietnam retain SOEs such as PetroVietnam, EVN, and Viettel under state control to safeguard national security, universal access, and strategic resources.'
+      },
+      {
+        id: 'u6-sa-13',
+        topic: 'Vietnam Context',
+        source: 'Slide Analysis',
+        isStopCheck: false,
+        question: 'Compare the four main private-sector legal structures in Vietnam under the Law on Enterprises 2020 in terms of ownership and liability.',
+        concepts: [
+          { label: 'DNTN: 1 owner, unlimited liability', keywords: ['dntn', 'doanh nghiệp tư nhân', '1 individual', 'one', 'unlimited'] },
+          { label: 'Công ty hợp danh: 2+ partners, unlimited general partners', keywords: ['hợp danh', 'partnership', '2+', 'general partner'] },
+          { label: 'Công ty TNHH: 1–50 members, limited liability', keywords: ['tnhh', '1–50', '1-50', 'capital contributed', 'limited'] },
+          { label: 'Công ty Cổ phần: 3+ shareholders, limited to shares', keywords: ['cổ phần', 'joint-stock', '3+', 'shares owned'] }
+        ],
+        model: 'Under Vietnam’s Law on Enterprises 2020, the four core private-sector structures map directly onto global legal forms. A Doanh nghiệp tư nhân (DNTN) is owned by a single individual who bears unlimited liability, matching a sole trader, while a Công ty hợp danh involves two or more partners with unlimited liability for general partners. By contrast, a Công ty TNHH (Limited Liability Company) has 1 to 50 members whose liability is limited to their contributed capital, making it the most popular structure for Vietnamese SMEs. Finally, a Công ty Cổ phần (Joint-Stock Company) requires 3 or more shareholders with liability limited to shares owned, functioning like an Ltd if private or a PLC if publicly listed.'
+      },
+      {
+        id: 'u6-sa-14',
+        topic: 'Legal Structures',
+        source: 'Slide Analysis',
+        isStopCheck: false,
+        question: 'What is a Cooperative (Co-op), and how do its ownership, voting rights, and profit-sharing differ from those of a Public Limited Company (PLC)? Give a Vietnamese example.',
+        concepts: [
+          { label: 'Member-owned (customers/workers/suppliers)', keywords: ['member', 'democratic', 'customer', 'worker', 'supplier'] },
+          { label: 'One member = one vote (vs. PLC per share)', keywords: ['one vote', 'regardless', 'shareholder', 'shares'] },
+          { label: 'Surplus returned as dividend based on usage', keywords: ['surplus', 'dividend', 'used', 'profit'] },
+          { label: 'Saigon Co.op example (Co.opmart / 1989)', keywords: ['saigon co.op', 'co.opmart', '1989', 'auchan'] }
+        ],
+        model: 'A Cooperative (Co-op) is a business owned and democratically controlled by its members—who may be its customers, workers, or suppliers—to serve shared economic needs rather than maximise profit for outside investors. Unlike a PLC where voting power depends on the number of shares owned, each co-op member typically receives one vote regardless of how much capital they contributed. Furthermore, any financial surplus is usually returned to members as a dividend based on how much they used the co-op rather than on shareholdings. In Vietnam, Saigon Co.op (founded in 1989) is a leading example, operating the Co.opmart, Co.opXtra, and Finelife retail chains.'
+      },
+      {
+        id: 'u6-sa-15',
+        topic: 'Growth & Collaboration',
+        source: 'Slide Analysis',
+        isStopCheck: false,
+        question: 'Distinguish between a Partnership and a Joint Venture (JV) in terms of legal structure, duration, participants, and termination.',
+        concepts: [
+          { label: 'Partnership: single ongoing legal structure of individuals', keywords: ['partnership', 'single legal', 'individual', 'ongoing', 'long-term', 'lawyers'] },
+          { label: 'JV: temporary alliance between separate companies', keywords: ['joint venture', 'jv', 'temporary', 'separate business', 'corporate', 'project-based'] },
+          { label: 'Termination: partner death/withdrawal vs. project completion', keywords: ['dissolve', 'death', 'withdrawal', 'endpoint', 'complete', 'automatically'] },
+          { label: 'Real-world examples (EY vs. Sony Ericsson / Bose-Mercedes)', keywords: ['ey', 'ernst', 'sony ericsson', 'bose', 'mercedes', 'starbucks', 'nestlé'] }
+        ],
+        model: 'Although both involve collaboration, a Partnership and a Joint Venture (JV) differ fundamentally in legal form and lifespan. A Partnership is a single, ongoing business structure owned by two or more individuals—such as lawyers or accountants at EY—to share continuous profits and losses, and it dissolves if a partner dies or withdraws unless re-formed. In contrast, a Joint Venture is a temporary, project-based strategic alliance between two or more separate companies—such as Bose and Mercedes-Benz or Sony Ericsson—formed to combine resources for one specific goal. Once that project or agreed timeframe is complete, a JV ends automatically without altering either partner’s core legal structure.'
+      }
+    ];
+
+    // State
+    let activeTab = 'flashcards';
+    let fcTopic = 'all';
+    let fcUnmasteredOnly = false;
+    let fcDefFirst = true;
+    let fcIndex = 0;
+    let fcFlipped = false;
+    let fcDeck = [...TERMS];
+
+    let masteredIds = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem('ftu_u6_mastered') || '[]');
+      if (Array.isArray(saved)) masteredIds = new Set(saved);
+    } catch (e) {}
+
+    let gfPool = [...GAP_FILLS];
+    let gfIndex = 0;
+    let gfCorrect = 0;
+    let gfWrong = 0;
+    let gfWrongItems = [];
+    let gfCheckedCurrent = false;
+
+    const topics = [...new Set(TERMS.map(t => t.topic))];
+    const fcSelect = document.getElementById('fc-topic-filter');
+    const glSelect = document.getElementById('gl-topic-filter');
+    topics.forEach(tp => {
+      fcSelect.add(new Option(tp, tp));
+      glSelect.add(new Option(tp, tp));
+    });
+
+    function saveMastered() {
+      try { localStorage.setItem('ftu_u6_mastered', JSON.stringify([...masteredIds])); } catch (e) {}
+    }
+
+    function updateStats() {
+      document.getElementById('stat-mastered').textContent = masteredIds.size;
+      document.getElementById('stat-total').textContent = TERMS.length;
+      const attempted = gfCorrect + gfWrong;
+      const pct = attempted > 0 ? Math.round((gfCorrect / attempted) * 100) : 0;
+      document.getElementById('stat-quiz-score').textContent = `${pct}%`;
+    }
+
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+          const isAct = b.dataset.tab === activeTab;
+          b.className = isAct
+            ? 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-slate-900 text-white'
+            : 'tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+        });
+        document.getElementById('view-flashcards').classList.toggle('hidden', activeTab !== 'flashcards');
+        document.getElementById('view-gapfills').classList.toggle('hidden', activeTab !== 'gapfills');
+        document.getElementById('view-shortanswer').classList.toggle('hidden', activeTab !== 'shortanswer');
+        document.getElementById('view-glossary').classList.toggle('hidden', activeTab !== 'glossary');
+      });
+    });
+
+    // Flashcard logic
+    function rebuildDeck() {
+      fcDeck = TERMS.filter(t => {
+        const topicOk = fcTopic === 'all' || t.topic === fcTopic;
+        const mastOk = !fcUnmasteredOnly || !masteredIds.has(t.id);
+        return topicOk && mastOk;
+      });
+      if (fcIndex >= fcDeck.length) fcIndex = 0;
+      fcFlipped = false;
+      document.getElementById('fc-card').classList.remove('rotate-y-180');
+      renderCard();
+    }
+
+    function renderCard() {
+      const cardEl = document.getElementById('fc-card');
+      const emptyEl = document.getElementById('fc-empty');
+      if (fcDeck.length === 0) {
+        cardEl.classList.add('hidden');
+        emptyEl.classList.remove('hidden');
+        document.getElementById('fc-counter').textContent = '0 cards';
+        return;
+      }
+      cardEl.classList.remove('hidden');
+      emptyEl.classList.add('hidden');
+
+      const item = fcDeck[fcIndex];
+      fcFlipped = false;
+      cardEl.classList.remove('rotate-y-180');
+
+      document.getElementById('fc-counter').textContent = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+      document.getElementById('fc-front-topic').textContent = item.topic;
+      document.getElementById('fc-back-topic').textContent = item.topic;
+
+      const isMast = masteredIds.has(item.id);
+      const statusBadge = document.getElementById('fc-front-status');
+      if (isMast) {
+        statusBadge.textContent = 'Mastered ✓';
+        statusBadge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200';
+      } else {
+        statusBadge.textContent = 'Learning';
+        statusBadge.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-200';
+      }
+
+      if (fcDefFirst) {
+        document.getElementById('fc-front-label').textContent = 'Definition / Clue';
+        document.getElementById('fc-front-text').textContent = item.def;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = '';
+      } else {
+        document.getElementById('fc-front-label').textContent = 'Key Term';
+        document.getElementById('fc-front-text').textContent = item.term;
+        document.getElementById('fc-back-main').textContent = item.term;
+        document.getElementById('fc-back-sub').textContent = item.def;
+      }
+
+      document.getElementById('fc-back-example').textContent = `Example: ${item.example}`;
+      document.getElementById('fc-back-vi').textContent = item.vi;
+    }
+
+    function flipCard() {
+      if (fcDeck.length === 0) return;
+      fcFlipped = !fcFlipped;
+      document.getElementById('fc-card').classList.toggle('rotate-y-180', fcFlipped);
+    }
+
+    document.getElementById('fc-card').addEventListener('click', flipCard);
+    document.addEventListener('keydown', (e) => {
+      if (activeTab === 'flashcards' && e.code === 'Space' && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'SELECT' && document.activeElement.tagName !== 'TEXTAREA') {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    document.getElementById('fc-prev-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-next-btn').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    document.getElementById('fc-mark-mastered').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.add(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      if (fcUnmasteredOnly) {
+        rebuildDeck();
+      } else {
+        fcIndex = (fcIndex + 1) % fcDeck.length;
+        renderCard();
+      }
+    });
+
+    document.getElementById('fc-mark-review').addEventListener('click', () => {
+      if (fcDeck.length === 0) return;
+      masteredIds.delete(fcDeck[fcIndex].id);
+      saveMastered();
+      updateStats();
+      fcIndex = (fcIndex + 1) % fcDeck.length;
+      renderCard();
+    });
+
+    fcSelect.addEventListener('change', (e) => {
+      fcTopic = e.target.value;
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-unmastered-toggle').addEventListener('click', (e) => {
+      fcUnmasteredOnly = !fcUnmasteredOnly;
+      e.target.textContent = `Unmastered Only: ${fcUnmasteredOnly ? 'On' : 'Off'}`;
+      e.target.className = fcUnmasteredOnly
+        ? 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-amber-300 bg-amber-50 text-amber-800 transition-colors'
+        : 'px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 transition-colors';
+      fcIndex = 0;
+      rebuildDeck();
+    });
+
+    document.getElementById('fc-direction-btn').addEventListener('click', (e) => {
+      fcDefFirst = !fcDefFirst;
+      e.target.textContent = fcDefFirst ? 'Front: Definition → Back: Term' : 'Front: Term → Back: Definition';
+      renderCard();
+    });
+
+    document.getElementById('fc-shuffle-btn').addEventListener('click', () => {
+      for (let i = fcDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [fcDeck[i], fcDeck[j]] = [fcDeck[j], fcDeck[i]];
+      }
+      fcIndex = 0;
+      renderCard();
+    });
+
+    // Gap-fill logic
+    function normalize(str) {
+      return str.toLowerCase().trim().replace(/\s+/g, ' ').replace(/[.,!?;:'"()]/g, '');
+    }
+
+    function startGapFillSet(mode) {
+      let pool = [...GAP_FILLS];
+      if (mode === 'exam15') {
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        pool = pool.slice(0, 15);
+      }
+      gfPool = pool;
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+      updateStats();
+    }
+
+    function renderGapFill() {
+      const q = gfPool[gfIndex];
+      gfCheckedCurrent = false;
+      document.getElementById('gf-topic-badge').textContent = q.topic;
+      document.getElementById('gf-progress').textContent = `Question ${gfIndex + 1} of ${gfPool.length}`;
+      document.getElementById('gf-sentence').textContent = q.sentence;
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+
+      const input = document.getElementById('gf-input');
+      input.value = '';
+      input.disabled = false;
+      input.focus();
+
+      document.getElementById('gf-hint-box').classList.add('hidden');
+      document.getElementById('gf-feedback').classList.add('hidden');
+      document.getElementById('gf-submit-btn').disabled = false;
+      document.getElementById('gf-prev-btn').disabled = gfIndex === 0;
+      document.getElementById('gf-next-btn').textContent = gfIndex === gfPool.length - 1 ? 'Finish Set →' : 'Next Question →';
+    }
+
+    document.getElementById('gf-hint-btn').addEventListener('click', () => {
+      const primary = gfPool[gfIndex].answers[0];
+      const masked = primary.split(' ').map(w => w[0] + ' ' + '_ '.repeat(Math.max(0, w.length - 1)).trim()).join('   ');
+      const box = document.getElementById('gf-hint-box');
+      box.textContent = `Hint (${primary.split(' ').length} word${primary.split(' ').length > 1 ? 's' : ''}): ${masked}`;
+      box.classList.remove('hidden');
+    });
+
+    document.getElementById('gf-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (gfCheckedCurrent) {
+        goNextGapFill();
+        return;
+      }
+      const userVal = normalize(document.getElementById('gf-input').value);
+      if (!userVal) return;
+
+      const q = gfPool[gfIndex];
+      const isRight = q.answers.some(ans => normalize(ans) === userVal);
+      gfCheckedCurrent = true;
+      document.getElementById('gf-input').disabled = true;
+      document.getElementById('gf-submit-btn').disabled = true;
+
+      const fb = document.getElementById('gf-feedback');
+      fb.classList.remove('hidden');
+      if (isRight) {
+        gfCorrect++;
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-emerald-50 border border-emerald-200 text-emerald-900';
+        fb.innerHTML = `<div class="font-bold">Correct! ✓</div><div>Accepted key term: <span class="font-semibold">${q.answers[0]}</span></div>`;
+      } else {
+        gfWrong++;
+        if (!gfWrongItems.includes(q)) gfWrongItems.push(q);
+        fb.className = 'rounded-xl p-4 text-sm space-y-1 bg-rose-50 border border-rose-200 text-rose-900';
+        fb.innerHTML = `<div class="font-bold">Not quite ✗</div><div>Exact key term: <span class="font-semibold underline">${q.answers[0]}</span></div>`;
+      }
+
+      document.getElementById('gf-correct-count').textContent = gfCorrect;
+      document.getElementById('gf-wrong-count').textContent = gfWrong;
+      updateStats();
+    });
+
+    function goNextGapFill() {
+      if (gfIndex < gfPool.length - 1) {
+        gfIndex++;
+        renderGapFill();
+      } else {
+        document.getElementById('gf-card').classList.add('hidden');
+        document.getElementById('gf-summary').classList.remove('hidden');
+        const total = gfCorrect + gfWrong;
+        const pct = total > 0 ? Math.round((gfCorrect / total) * 100) : 0;
+        document.getElementById('gf-summary-text').textContent = `You answered ${gfCorrect} out of ${total} checked questions correctly (${pct}%).`;
+        document.getElementById('gf-retry-wrong-btn').classList.toggle('hidden', gfWrongItems.length === 0);
+      }
+    }
+
+    document.getElementById('gf-next-btn').addEventListener('click', goNextGapFill);
+    document.getElementById('gf-prev-btn').addEventListener('click', () => {
+      if (gfIndex > 0) {
+        gfIndex--;
+        renderGapFill();
+      }
+    });
+
+    document.getElementById('gf-topic-filter').addEventListener('change', (e) => startGapFillSet(e.target.value));
+    document.getElementById('gf-reset-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-restart-btn').addEventListener('click', () => startGapFillSet(document.getElementById('gf-topic-filter').value));
+    document.getElementById('gf-retry-wrong-btn').addEventListener('click', () => {
+      if (gfWrongItems.length === 0) return;
+      gfPool = [...gfWrongItems];
+      gfIndex = 0;
+      gfCorrect = 0;
+      gfWrong = 0;
+      gfWrongItems = [];
+      document.getElementById('gf-card').classList.remove('hidden');
+      document.getElementById('gf-summary').classList.add('hidden');
+      renderGapFill();
+    });
+
+    // Short-Answer logic
+    let saFilter = 'all';
+    let saPool = [...SHORT_ANSWERS];
+    let saIndex = 0;
+    let saDrafts = {};
+    let saChecked = new Set();
+    try {
+      const savedSa = JSON.parse(localStorage.getItem('ftu_u6_sa_checked') || '[]');
+      if (Array.isArray(savedSa)) saChecked = new Set(savedSa);
+    } catch (e) {}
+
+    function countSentences(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/[.!?]+/).map(s => s.trim()).filter(Boolean).length;
+    }
+
+    function countWords(text) {
+      const cleaned = text.trim();
+      if (!cleaned) return 0;
+      return cleaned.split(/\s+/).filter(Boolean).length;
+    }
+
+    function updateSaCounter() {
+      const txt = document.getElementById('sa-textarea').value;
+      const sCount = countSentences(txt);
+      const wCount = countWords(txt);
+      document.getElementById('sa-length-counter').textContent = `${sCount} sentence${sCount === 1 ? '' : 's'} • ${wCount} word${wCount === 1 ? '' : 's'}`;
+    }
+
+    function renderShortAnswer() {
+      const item = saPool[saIndex];
+      document.getElementById('sa-topic-badge').textContent = item.topic;
+      document.getElementById('sa-source-badge').textContent = item.source;
+      document.getElementById('sa-progress').textContent = `Question ${saIndex + 1} of ${saPool.length}`;
+      document.getElementById('sa-question').textContent = item.question;
+      document.getElementById('sa-practiced-count').textContent = saChecked.size;
+      document.getElementById('sa-total-count').textContent = SHORT_ANSWERS.length;
+
+      const ta = document.getElementById('sa-textarea');
+      ta.value = saDrafts[item.id] || '';
+      updateSaCounter();
+
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+      document.getElementById('sa-show-model-btn').textContent = 'Show Model Answer (4–6 sentences)';
+      document.getElementById('sa-prev-btn').disabled = saIndex === 0;
+      document.getElementById('sa-next-btn').disabled = saIndex === saPool.length - 1;
+    }
+
+    document.getElementById('sa-textarea').addEventListener('input', (e) => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = e.target.value;
+      updateSaCounter();
+    });
+
+    document.getElementById('sa-clear-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      saDrafts[item.id] = '';
+      document.getElementById('sa-textarea').value = '';
+      updateSaCounter();
+      document.getElementById('sa-feedback').classList.add('hidden');
+      document.getElementById('sa-model-box').classList.add('hidden');
+    });
+
+    document.getElementById('sa-submit-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const raw = document.getElementById('sa-textarea').value.trim();
+      const fbEl = document.getElementById('sa-feedback');
+      const tipEl = document.getElementById('sa-revision-tip');
+
+      if (!raw) {
+        fbEl.classList.remove('hidden');
+        document.getElementById('sa-score-badge').textContent = 'Write an answer first';
+        document.getElementById('sa-score-badge').className = 'px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-800';
+        document.getElementById('sa-length-feedback').textContent = 'Try drafting your own 4–6 sentence answer in the box above before checking feedback and the model answer.';
+        document.getElementById('sa-concepts-list').innerHTML = '';
+        tipEl.textContent = 'Tip: Start with a direct topic sentence answering the question, then add 2–3 supporting points using Unit 6 key terms and a brief example if relevant.';
+        return;
+      }
+
+      saChecked.add(item.id);
+      try { localStorage.setItem('ftu_u6_sa_checked', JSON.stringify([...saChecked])); } catch (e) {}
+      document.getElementById('sa-practiced-count').textContent = saChecked.size;
+
+      const lower = raw.toLowerCase();
+      const sCount = countSentences(raw);
+      const wCount = countWords(raw);
+
+      let matched = 0;
+      const missingLabels = [];
+      const chipsHtml = item.concepts.map(c => {
+        const hit = c.keywords.some(kw => lower.includes(kw));
+        if (hit) matched++;
+        else missingLabels.push(c.label);
+        return hit
+          ? `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">✓ ${c.label}</span>`
+          : `<span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200">✗ Missing: ${c.label}</span>`;
+      }).join('');
+
+      document.getElementById('sa-concepts-list').innerHTML = chipsHtml;
+
+      const scoreBadge = document.getElementById('sa-score-badge');
+      scoreBadge.textContent = `${matched}/${item.concepts.length} Key Ideas`;
+      scoreBadge.className = matched === item.concepts.length
+        ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800'
+        : 'px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800';
+
+      let lenMsg = '';
+      if (sCount < 4) {
+        lenMsg = `Your answer currently has ${sCount} sentence(s) (${wCount} words) — shorter than the FTU 4–6 sentence target. Expand with explanation or an example from the slides.`;
+      } else if (sCount > 6) {
+        lenMsg = `Your answer has ${sCount} sentences (${wCount} words) — slightly over the 4–6 sentence target. Try tightening repetitive phrases so it stays crisp.`;
+      } else {
+        lenMsg = `Great length! Your answer has ${sCount} sentences (${wCount} words), right inside the 4–6 sentence FTU target.`;
+      }
+      document.getElementById('sa-length-feedback').textContent = lenMsg;
+
+      if (missingLabels.length > 0) {
+        tipEl.textContent = `Suggested revision: Try adding these missing idea(s) to make your answer complete — ${missingLabels.join('; ')}. Then compare with the model answer below.`;
+      } else if (sCount < 4) {
+        tipEl.textContent = 'Suggested revision: You hit the key concepts! Develop your points into 4–6 full sentences by adding a brief real-world or Vietnamese example.';
+      } else {
+        tipEl.textContent = 'Strong draft! Compare your phrasing and key-term precision with the model answer below to polish your final exam response.';
+      }
+
+      fbEl.classList.remove('hidden');
+    });
+
+    document.getElementById('sa-show-model-btn').addEventListener('click', () => {
+      const item = saPool[saIndex];
+      const box = document.getElementById('sa-model-box');
+      const isHidden = box.classList.contains('hidden');
+      if (isHidden) {
+        document.getElementById('sa-model-text').textContent = item.model;
+        const mSent = countSentences(item.model);
+        const mWords = countWords(item.model);
+        document.getElementById('sa-model-meta').textContent = `${mSent} sentences • ${mWords} words`;
+        box.classList.remove('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Hide Model Answer';
+      } else {
+        box.classList.add('hidden');
+        document.getElementById('sa-show-model-btn').textContent = 'Show Model Answer (4–6 sentences)';
+      }
+    });
+
+    document.getElementById('sa-prev-btn').addEventListener('click', () => {
+      if (saIndex > 0) { saIndex--; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-next-btn').addEventListener('click', () => {
+      if (saIndex < saPool.length - 1) { saIndex++; renderShortAnswer(); }
+    });
+
+    document.getElementById('sa-topic-filter').addEventListener('change', (e) => {
+      saFilter = e.target.value;
+      saPool = saFilter === 'stopcheck' ? SHORT_ANSWERS.filter(q => q.isStopCheck) : [...SHORT_ANSWERS];
+      saIndex = 0;
+      renderShortAnswer();
+    });
+
+    // Glossary logic
+    function renderGlossary() {
+      const q = document.getElementById('gl-search').value.toLowerCase().trim();
+      const tp = document.getElementById('gl-topic-filter').value;
+      const listEl = document.getElementById('gl-list');
+      const filtered = TERMS.filter(t => {
+        const tpOk = tp === 'all' || t.topic === tp;
+        const qOk = !q || t.term.toLowerCase().includes(q) || t.def.toLowerCase().includes(q) || t.vi.toLowerCase().includes(q);
+        return tpOk && qOk;
+      });
+      listEl.innerHTML = filtered.map(t => `
+        <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <h3 class="text-base font-bold text-slate-900">${t.term}</h3>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600">${t.topic}</span>
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">${t.def}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+            <span class="italic truncate max-w-[70%]">Ex: ${t.example}</span>
+            <span class="font-medium text-indigo-700">${t.vi}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('gl-search').addEventListener('input', renderGlossary);
+    document.getElementById('gl-topic-filter').addEventListener('change', renderGlossary);
+
+    // Init
+    updateStats();
+    rebuildDeck();
+    renderGapFill();
+    renderGlossary();
+    renderShortAnswer();
+  </script>
+</body>
+</html>
